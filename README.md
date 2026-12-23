@@ -5,7 +5,7 @@ Markdown with Jekyll and the academic website template selected for this project
 ## Local preview
 
 ```sh
-cd /home/umairahmed/Documents/Working_dir_1/HAMISH_githubio_webpage
+cd /.../HAMISH_githubio_webpage
 ./bin/preview
 ```
 
