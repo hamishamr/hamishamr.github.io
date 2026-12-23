@@ -85,7 +85,3 @@ Local dependencies and temporary files also stay there.
 contains Jekyll renderers. `bin/` contains the preview and preparation helpers.
 `.bundle/` points Bundler at `.local/vendor/bundle/`. `.jekyll-cache/` is a
 regenerable Jekyll cache. `.github/` contains the GitHub Pages workflow.
-
-The site has not been published. For deployment, select GitHub Actions in the
-repository's Pages settings and check the branch in `.github/workflows/deploy.yml`.
-The template licence is retained in `LICENSE`.
