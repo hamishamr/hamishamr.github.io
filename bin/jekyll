@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Find the website directory, including when called from another directory.
+project_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$project_dir"
+
+# Keep temporary files and dependency caches inside this website.
+mkdir -p .local/tmp .local/bundle .local/gem-spec-cache
+export TMPDIR="$project_dir/.local/tmp"
+export TMP="$TMPDIR"
+export TEMP="$TMPDIR"
+export BUNDLE_USER_HOME="$project_dir/.local/bundle"
+export BUNDLE_PATH="$project_dir/.local/vendor/bundle"
+export GEM_SPEC_CACHE="$project_dir/.local/gem-spec-cache"
+
+# Locate Bundler through Ruby; Ubuntu names its executable bundle3.2.
+exec ruby -rbundler -e 'load Gem.bin_path("bundler", "bundle")' -- exec jekyll "$@"

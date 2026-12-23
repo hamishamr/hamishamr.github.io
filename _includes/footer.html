@@ -1,0 +1,27 @@
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <h2 class="footer-heading">About</h2>
+      <p>
+        {{ site.name }}<br>
+        {{ site.title }}<br>
+        {{ site.institution }}
+      </p>
+    </div>
+    <div>
+      <h2 class="footer-heading">Contact</h2>
+      <p>
+        {{ site.contact_name | escape }}<br>
+        <a href="mailto:{{ site.email }}">{% include icon.html name="envelope" %} {{ site.email }}</a><br>
+        {% if site.links.github and site.links.github != "" %}<a href="{{ site.links.github }}">{% include icon.html name="github" %} GitHub</a><br>{% endif %}
+      </p>
+    </div>
+  </div>
+  <div class="footer-grid">
+    <div class="footer-copyright" style="grid-column: 1 / -1;">
+      &copy; {{ "now" | date: "%Y" }} {{ site.name | escape }}
+    </div>
+  </div>
+</footer>
+
+<script src="{{ '/assets/js/site.js' | relative_url }}"></script>
